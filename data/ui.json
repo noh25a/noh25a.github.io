@@ -1,0 +1,48 @@
+{
+  "_comment": "Interface strings (menus, buttons, section titles). Keys are used by data-i18n attributes in index.html and by assets/js/app.js.",
+  "meta.title": { "en": "Noha Aqaoui · Computer Engineering | Data Science & Cloud", "fr": "Noha Aqaoui · Génie informatique | Data Science & Cloud" },
+  "meta.description": { "en": "Portfolio of Noha Aqaoui, engineering student in Data Science, Cloud and Computer Engineering, looking for a 6-month end-of-studies internship in 2027.", "fr": "Portfolio de Noha Aqaoui, étudiante ingénieure en Data Science, Cloud et Génie informatique, à la recherche d'un stage de fin d'études de 6 mois en 2027." },
+
+  "skip": { "en": "Skip to content", "fr": "Aller au contenu" },
+  "nav.label": { "en": "Main menu", "fr": "Menu principal" },
+  "nav.open": { "en": "Open menu", "fr": "Ouvrir le menu" },
+  "nav.home": { "en": "Home", "fr": "Accueil" },
+  "nav.education": { "en": "Education", "fr": "Formation" },
+  "nav.experience": { "en": "Experience", "fr": "Expérience" },
+  "nav.projects": { "en": "Projects", "fr": "Projets" },
+  "nav.skills": { "en": "Skills", "fr": "Compétences" },
+  "nav.certifications": { "en": "Certifications", "fr": "Certifications" },
+  "nav.cv": { "en": "CV", "fr": "CV" },
+
+  "theme.toLight": { "en": "Switch to light theme", "fr": "Passer au thème clair" },
+  "theme.toDark": { "en": "Switch to dark theme", "fr": "Passer au thème sombre" },
+  "lang.switch": { "en": "Afficher le site en français", "fr": "View the site in English" },
+
+  "hero.cta.projects": { "en": "See my projects", "fr": "Voir mes projets" },
+  "hero.cta.cv": { "en": "Download my CV", "fr": "Télécharger mon CV" },
+
+  "filters.all": { "en": "All", "fr": "Tous" },
+  "filters.label": { "en": "Filter projects by category", "fr": "Filtrer les projets par catégorie" },
+  "project.code": { "en": "Code", "fr": "Code" },
+  "project.demo": { "en": "Demo", "fr": "Démo" },
+  "project.report": { "en": "Report", "fr": "Rapport" },
+  "project.featured": { "en": "Featured", "fr": "À la une" },
+
+  "skills.languages": { "en": "Languages", "fr": "Langues" },
+  "cert.verify": { "en": "Verify", "fr": "Vérifier" },
+
+  "cv.intro": { "en": "Choose the language of the CV.", "fr": "Choisissez la langue du CV." },
+  "cv.en": { "en": "CV in English (PDF)", "fr": "CV en anglais (PDF)" },
+  "cv.fr": { "en": "CV in French (PDF)", "fr": "CV en français (PDF)" },
+  "cv.missing": { "en": "file not added yet", "fr": "fichier pas encore ajouté" },
+
+  "contact.title": { "en": "Contact", "fr": "Contact" },
+  "contact.email": { "en": "Email", "fr": "Email" },
+  "contact.academic": { "en": "Academic email", "fr": "Email académique" },
+  "contact.phone": { "en": "Phone", "fr": "Téléphone" },
+  "contact.showPhone": { "en": "Show number", "fr": "Afficher le numéro" },
+
+  "todo": { "en": "TO PROVIDE", "fr": "À FOURNIR" },
+  "footer.rights": { "en": "© 2026 Noha Aqaoui", "fr": "© 2026 Noha Aqaoui" },
+  "noscript": { "en": "This site needs JavaScript to display its content.", "fr": "Ce site a besoin de JavaScript pour afficher son contenu." }
+}

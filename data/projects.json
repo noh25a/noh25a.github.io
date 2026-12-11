@@ -1,0 +1,217 @@
+{
+  "_comment": "One object per project. category = keys from 'categories' (they drive the filters). Links: \"\" = no link. '_todo' lists facts still to confirm; it is never shown on the site.",
+  "categories": {
+    "vision": { "en": "Vision", "fr": "Vision" },
+    "automation": { "en": "Automation", "fr": "Automatisation" },
+    "ml": { "en": "ML", "fr": "ML" },
+    "nlp": { "en": "NLP", "fr": "NLP" },
+    "dataeng": { "en": "Data Eng", "fr": "Data Eng" },
+    "optim": { "en": "Optimization", "fr": "Optimisation" },
+    "timeseries": { "en": "Time series", "fr": "Séries temporelles" },
+    "stats": { "en": "Statistics", "fr": "Statistiques" }
+  },
+  "projects": [
+    {
+      "id": "omr-sainte-anne",
+      "featured": true,
+      "category": ["vision", "automation"],
+      "title": {
+        "en": "Medical questionnaires: from scanned paper to scored Excel",
+        "fr": "Questionnaires médicaux : du papier scanné à l'Excel scoré"
+      },
+      "subtitle": {
+        "en": "Internship · GHU Paris, Sainte-Anne Hospital · 2026",
+        "fr": "Stage · GHU Paris, Hôpital Sainte-Anne · 2026"
+      },
+      "summary": {
+        "en": "Residents in the neurology department entered each patient's CBI-R and McNair questionnaires by hand. I designed an application that realigns the scans, reads checked boxes by measuring ink density (OMR), identifies the patient by barcode, pairs the two sessions, computes the scores and produces one Excel file per patient in the department's format. A validation interface lets the resident check doubtful answers. Delivered as a standalone executable, no installation needed.",
+        "fr": "Les internes du service de neurologie saisissaient à la main les questionnaires CBI-R et McNair de chaque patient. J'ai conçu une application qui recale les scans, lit les cases cochées par mesure du taux d'encre (OMR), identifie le patient par code-barres, apparie les deux passations, calcule les scores et produit un Excel par patient au format du service. Une interface de validation laisse l'interne contrôler les réponses douteuses. Livrée en exécutable autonome, sans installation."
+      },
+      "metrics": [
+        { "en": "~88% correct reads (test sample)", "fr": "~88 % de lecture correcte (échantillon test)" },
+        { "en": "Built-in human validation", "fr": "Validation humaine intégrée" },
+        { "en": "GDPR", "fr": "RGPD" }
+      ],
+      "stack": ["Python", "OpenCV", "PyMuPDF", "PyQt5", "openpyxl"],
+      "github": "",
+      "demo": "",
+      "report": ""
+    },
+    {
+      "id": "real-estate-marrakech",
+      "featured": true,
+      "category": ["ml", "nlp"],
+      "title": {
+        "en": "Property price estimation in Marrakech",
+        "fr": "Estimation du prix des biens immobiliers à Marrakech"
+      },
+      "subtitle": {
+        "en": "Internship · Orchid Island Real Estate · 2025",
+        "fr": "Stage · Orchid Island Real Estate · 2025"
+      },
+      "summary": {
+        "en": "Scraped 30,000 listings, cleaned them down to 10,000 properties and about thirty features, then built an XGBoost model tuned by cross-validation and served by a FastAPI API connected to the agency's website. In parallel, a RAG chatbot (LangChain + FAISS) answers prospects' questions.",
+        "fr": "Scraping de 30 000 annonces, nettoyage jusqu'à 10 000 biens et une trentaine de variables, puis modèle XGBoost optimisé par validation croisée et servi par une API FastAPI branchée au site de l'agence. En parallèle, un chatbot RAG (LangChain + FAISS) répond aux questions des prospects."
+      },
+      "metrics": [
+        { "en": "R² 0.87", "fr": "R² 0,87" },
+        { "en": "CV R² 0.85 ± 0.02", "fr": "CV R² 0,85 ± 0,02" },
+        { "en": "30k listings", "fr": "30k annonces" }
+      ],
+      "stack": ["BeautifulSoup", "Pandas", "Scikit-learn", "XGBoost", "FastAPI", "LangChain", "FAISS", "React"],
+      "github": "",
+      "demo": "",
+      "report": ""
+    },
+    {
+      "id": "fraud-streaming",
+      "featured": true,
+      "category": ["dataeng", "ml"],
+      "title": {
+        "en": "Real-time fraud detection",
+        "fr": "Détection de fraude en temps réel"
+      },
+      "subtitle": {
+        "en": "E-commerce streaming pipeline · demo project",
+        "fr": "Pipeline de streaming e-commerce · projet de démonstration"
+      },
+      "summary": {
+        "en": "A simulated stream of one million synthetic transactions replayed into Kafka, analyzed by Spark Structured Streaming with an Isolation Forest model (threshold chosen by F2 score to favor recall), stored in TimescaleDB and shown live in Grafana. The whole infrastructure starts with a single Docker Compose command.",
+        "fr": "Flux simulé d'un million de transactions synthétiques rejoué dans Kafka, analysé par Spark Structured Streaming avec un modèle Isolation Forest (seuil choisi par score F2 pour privilégier le rappel), stocké dans TimescaleDB et affiché en direct dans Grafana. Toute l'infrastructure se lance en une commande Docker Compose."
+      },
+      "metrics": [
+        { "en": "1M transactions", "fr": "1 M transactions" },
+        { "en": "9 Docker services", "fr": "9 services Docker" }
+      ],
+      "_todo": "To confirm: 100 tx/s, Precision 0.70, Recall 0.77, F1 0.75 (not found in the code)",
+      "stack": ["Kafka", "Spark", "Isolation Forest", "TimescaleDB", "Grafana", "Docker"],
+      "github": "https://github.com/noh25a/transactions_monitoring",
+      "demo": "",
+      "report": ""
+    },
+    {
+      "id": "ring-star",
+      "featured": false,
+      "category": ["optim"],
+      "title": {
+        "en": "Ring-Star: designing a circular transit line",
+        "fr": "Ring-Star : conception d'une ligne de transport circulaire"
+      },
+      "subtitle": {
+        "en": "Operations research · Sup Galilée · pair project",
+        "fr": "Recherche opérationnelle · Sup Galilée · binôme"
+      },
+      "summary": {
+        "en": "Choosing which stations to serve and in which order, minimizing both the line's route and the users' distance to their station. Chained heuristic (p-median then TSP), improvement by simulated annealing with 2-opt, and an exact integer linear programming formulation, compared on TSPLIB instances.",
+        "fr": "Choisir quelles stations desservir et dans quel ordre, en minimisant à la fois le trajet de la ligne et la distance des usagers à leur station. Heuristique enchaînée (p-médian puis TSP), amélioration par recuit simulé avec 2-opt, et formulation exacte en PLNE, comparées sur des instances TSPLIB."
+      },
+      "metrics": [
+        { "en": "−44% cost with simulated annealing", "fr": "−44 % de coût par recuit simulé" },
+        { "en": "3.8 s vs 180 s for the ILP (att48)", "fr": "3,8 s contre 180 s pour la PLNE (att48)" }
+      ],
+      "stack": ["Python", { "en": "ILP", "fr": "PLNE" }, { "en": "Simulated annealing", "fr": "Recuit simulé" }, "2-opt", "TSPLIB"],
+      "github": "",
+      "demo": "",
+      "report": ""
+    },
+    {
+      "id": "vti-forecast",
+      "featured": false,
+      "category": ["ml", "timeseries"],
+      "title": {
+        "en": "Forecasting the VTI ETF price",
+        "fr": "Prévision du cours de l'ETF VTI"
+      },
+      "subtitle": {
+        "en": "Time series · 2008 – 2025",
+        "fr": "Séries temporelles · 2008 – 2025"
+      },
+      "summary": {
+        "en": "Analysis of 4,071 trading days (stationarity, ACF/PACF, post-2020 volatility), then comparison of a naive model, ARIMA, a dense network, an RNN and an LSTM on a 60-day window.",
+        "fr": "Analyse de 4 071 jours de cotation (stationnarité, ACF/PACF, volatilité post-2020) puis comparaison d'un modèle naïf, d'ARIMA, d'un réseau dense, d'un RNN et d'un LSTM sur fenêtre de 60 jours."
+      },
+      "metrics": [
+        { "en": "ARIMA(2,1,4) RMSE 1.58", "fr": "ARIMA(2,1,4) RMSE 1,58" },
+        { "en": "vs 47.4 for the naive model", "fr": "vs 47,4 pour le modèle naïf" }
+      ],
+      "stack": ["Python", "Statsmodels", "ARIMA", "LSTM", "Keras"],
+      "github": "",
+      "demo": "",
+      "report": ""
+    },
+    {
+      "id": "text-to-sql",
+      "featured": false,
+      "category": ["nlp", "ml"],
+      "title": {
+        "en": "Natural language to SQL",
+        "fr": "Langage naturel vers SQL"
+      },
+      "subtitle": {
+        "en": "NLP · seq2seq models · Spider dataset",
+        "fr": "NLP · modèles seq2seq · dataset Spider"
+      },
+      "summary": {
+        "en": "Translating a question in everyday French into an SQL query. Comparison of RNN, LSTM, GRU and Transformer architectures trained on the Spider dataset, evaluated with the BLEU score.",
+        "fr": "Traduire une question en français courant en requête SQL. Comparaison d'architectures RNN, LSTM, GRU et Transformer entraînées sur le dataset Spider, évaluées par score BLEU."
+      },
+      "metrics": [
+        { "en": "4 architectures compared", "fr": "4 architectures comparées" }
+      ],
+      "_todo": "To confirm: Transformer BLEU 70% (not found in the notebook)",
+      "stack": ["Python", "PyTorch", "LSTM", "GRU", "Transformer"],
+      "github": "",
+      "demo": "",
+      "report": ""
+    },
+    {
+      "id": "lip-reading",
+      "featured": false,
+      "category": ["vision", "ml"],
+      "title": {
+        "en": "Lip reading with deep learning",
+        "fr": "Lecture labiale par deep learning"
+      },
+      "subtitle": {
+        "en": "Vision · ENSA Oujda · team of 3",
+        "fr": "Vision · ENSA Oujda · équipe de 3"
+      },
+      "summary": {
+        "en": "A LipNet-inspired model that recognizes sentences from video of the lips, from data annotation to deployment in a Streamlit demo app.",
+        "fr": "Modèle inspiré de LipNet qui reconnaît des phrases à partir de la vidéo des lèvres, de l'annotation des données au déploiement dans une application Streamlit de démonstration."
+      },
+      "metrics": [
+        { "en": "Accuracy 80%", "fr": "Accuracy 80 %" }
+      ],
+      "_todo": "Repo github.com/noh25a/Computer_Vision only contains an empty README (checked 2026-12-11): no link until the code is pushed",
+      "stack": ["Python", "TensorFlow", "CNN", "OpenCV", "Streamlit"],
+      "github": "",
+      "demo": "",
+      "report": ""
+    },
+    {
+      "id": "air-quality",
+      "featured": false,
+      "category": ["stats"],
+      "title": {
+        "en": "Air quality modeling",
+        "fr": "Modélisation de la qualité de l'air"
+      },
+      "subtitle": {
+        "en": "Statistics · ENSA Oujda · team of 3",
+        "fr": "Statistique · ENSA Oujda · équipe de 3"
+      },
+      "summary": {
+        "en": "Predicting benzene concentration from sensors and weather data (9,358 observations). Multiple linear regression, stepwise selection, handling multicollinearity, diagnosing leverage points and Cook's distance.",
+        "fr": "Prédire la concentration de benzène à partir de capteurs et de la météo (9 358 observations). Régression linéaire multiple, sélection stepwise, gestion de la multicolinéarité, diagnostic des points leviers et distance de Cook."
+      },
+      "metrics": [
+        { "en": "Adjusted R² 0.97", "fr": "R² ajusté 0,97" }
+      ],
+      "stack": ["R", { "en": "Linear regression", "fr": "Régression linéaire" }, "Stepwise", { "en": "Diagnostics", "fr": "Diagnostics" }],
+      "github": "",
+      "demo": "",
+      "report": ""
+    }
+  ]
+}

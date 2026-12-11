@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noha Aqaoui · Computer Engineering | Data Science &amp; Cloud</title>
+  <meta name="description" content="Portfolio of Noha Aqaoui, engineering student in Data Science, Cloud and Computer Engineering, looking for a 6-month end-of-studies internship in 2027.">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    // Applied before first paint so there is no theme/language flash.
+    (function () {
+      var d = document.documentElement, t = null, l = null;
+      try { t = localStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) {}
+      var q = new URLSearchParams(location.search).get('lang');
+      if (q === 'en' || q === 'fr') l = q;
+      d.dataset.theme = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      d.lang = l === 'fr' ? 'fr' : 'en';
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <!-- Static sky: the light fallback background (the 3D world is added on top in step 3). -->
+  <div class="sky" aria-hidden="true"><canvas id="stars"></canvas></div>
+
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="logo" aria-label="Noha Aqaoui"><span>noha</span><i>.</i><span>aqaoui</span></a>
+      <nav aria-label="Main menu" data-i18n-aria="nav.label">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#education" data-i18n="nav.education">Education</a></li>
+          <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
+          <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+          <li><a href="#certifications" data-i18n="nav.certifications">Certifications</a></li>
+          <li><a href="#cv" data-i18n="nav.cv">CV</a></li>
+        </ul>
+      </nav>
+      <div class="nav-tools">
+        <button class="icon-btn lang-btn" id="lang-btn" type="button"><span id="lang-label">FR</span></button>
+        <button class="icon-btn" id="theme-btn" type="button">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+        </button>
+        <button class="icon-btn burger" id="burger" type="button" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="home" class="hero container" aria-labelledby="hero-name">
+      <div class="hero-text">
+        <p class="eyebrow" data-k="hero.eyebrow"></p>
+        <h1 id="hero-name" class="hero-name"></h1>
+        <p class="hero-title" data-k="hero.title"></p>
+        <p class="tagline" data-k="hero.tagline"></p>
+        <div class="cta">
+          <a href="#projects" class="btn" data-i18n="hero.cta.projects">See my projects</a>
+          <a href="#cv" class="btn btn-ghost" data-i18n="hero.cta.cv">Download my CV</a>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="planet" aria-hidden="true"><span id="initials"></span></div>
+        <ul class="stats" id="stats"></ul>
+      </div>
+    </section>
+
+    <section id="education" class="section" aria-labelledby="h-education">
+      <div class="container">
+        <h2 id="h-education"><span class="num">01</span><span data-i18n="nav.education">Education</span></h2>
+        <div class="edu" id="education-list"></div>
+      </div>
+    </section>
+
+    <section id="experience" class="section" aria-labelledby="h-experience">
+      <div class="container">
+        <h2 id="h-experience"><span class="num">02</span><span data-i18n="nav.experience">Experience</span></h2>
+        <ol class="timeline" id="experience-list"></ol>
+      </div>
+    </section>
+
+    <section id="projects" class="section" aria-labelledby="h-projects">
+      <div class="container">
+        <h2 id="h-projects"><span class="num">03</span><span data-i18n="nav.projects">Projects</span></h2>
+        <div class="filters" id="filters" role="group"></div>
+        <div class="grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <section id="skills" class="section" aria-labelledby="h-skills">
+      <div class="container">
+        <h2 id="h-skills"><span class="num">04</span><span data-i18n="nav.skills">Skills</span></h2>
+        <div class="skills" id="skills-list"></div>
+        <p class="langs"><b data-i18n="skills.languages">Languages</b> <span data-k="languages"></span></p>
+      </div>
+    </section>
+
+    <section id="certifications" class="section" aria-labelledby="h-certifications">
+      <div class="container">
+        <h2 id="h-certifications"><span class="num">05</span><span data-i18n="nav.certifications">Certifications</span></h2>
+        <ul class="certs" id="cert-list"></ul>
+      </div>
+    </section>
+
+    <section id="cv" class="section" aria-labelledby="h-cv">
+      <div class="container">
+        <h2 id="h-cv"><span class="num">06</span><span data-i18n="nav.cv">CV</span></h2>
+        <p class="muted" data-i18n="cv.intro">Choose the language of the CV.</p>
+        <div class="cta" id="cv-links"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="contact-list" id="contact-list" aria-label="Contact"></div>
+      <p class="muted small" data-i18n="footer.rights">© 2026 Noha Aqaoui</p>
+    </div>
+  </footer>
+
+  <noscript><p class="noscript">This site needs JavaScript to display its content. · Ce site a besoin de JavaScript pour afficher son contenu.</p></noscript>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "_comment": "Identity, contact details and links. Language-neutral. Phone is base64-encoded so it is not in clear text for scrapers; it is shown only after a click.",
+  "name": "Noha Aqaoui",
+  "initials": "NA",
+  "contacts": {
+    "email": "aqaouinoha@gmail.com",
+    "academic_email": "noha.aqaoui@edu.univ-paris13.fr",
+    "phone_b64": "KzMzIDYgMjQgNzcgNzkgMzE="
+  },
+  "links": {
+    "github": "https://github.com/noh25a",
+    "linkedin": "https://www.linkedin.com/in/noha-aqaoui-a3549b2a2/"
+  },
+  "cv": {
+    "en": "assets/cv/CV_Noha_Aqaoui_EN.pdf",
+    "fr": "assets/cv/CV_Noha_Aqaoui_FR.pdf"
+  }
+}

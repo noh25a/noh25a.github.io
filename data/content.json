@@ -1,0 +1,138 @@
+{
+  "_comment": "All section texts. Every text field is {\"en\": ..., \"fr\": ...}. A field {\"todo\": {\"en\": ..., \"fr\": ...}} is a placeholder: it is shown on the site as a visible TO PROVIDE marker.",
+  "hero": {
+    "eyebrow": {
+      "en": "Available · 6-month end-of-studies internship · 2027",
+      "fr": "Disponible · Stage de fin d'études 6 mois · 2027"
+    },
+    "title": {
+      "en": "Computer Engineering | Data Science & Cloud",
+      "fr": "Génie informatique | Data Science & Cloud"
+    },
+    "tagline": {
+      "en": "Engineering student in Data Science & Applied Optimization. I build predictive models, data pipelines and decision-support tools, from prototype to deployment.",
+      "fr": "Étudiante ingénieure en Data Science & Optimisation appliquée. Je construis des modèles prédictifs, des pipelines de données et des outils d'aide à la décision, du prototype jusqu'au déploiement."
+    },
+    "stats": [
+      { "value": "3", "label": { "en": "internships", "fr": "stages" } },
+      { "value": { "en": "R² 0.87", "fr": "R² 0,87" }, "label": { "en": "real-estate model", "fr": "modèle immobilier" } },
+      { "value": "8", "label": { "en": "data & AI projects", "fr": "projets data & IA" } }
+    ]
+  },
+
+  "education": [
+    {
+      "dates": "2025 – 2027",
+      "degree": {
+        "en": "Engineering degree in Computer Engineering (M2)",
+        "fr": "Diplôme d'ingénieur en Génie Informatique (M2)"
+      },
+      "school": {
+        "en": "Sup Galilée, Université Sorbonne Paris Nord",
+        "fr": "Sup Galilée, Université Sorbonne Paris Nord"
+      },
+      "details": {
+        "en": "Optimization (operations research, combinatorics, complexity), data mining, NLP, SQL & NoSQL, neural networks for images, information systems security.",
+        "fr": "Optimisation (RO, combinatoire, complexité), data mining, NLP, SQL & NoSQL, réseaux de neurones pour l'image, sécurité des SI."
+      }
+    },
+    {
+      "dates": "2021 – 2025",
+      "degree": {
+        "en": "Computer Engineering · Data Science & Cloud Computing",
+        "fr": "Génie Informatique · Data Science & Cloud Computing"
+      },
+      "school": {
+        "en": "ENSA Oujda (integrated preparatory classes)",
+        "fr": "ENSA Oujda (classes préparatoires intégrées)"
+      },
+      "details": {
+        "en": "Machine learning, deep learning, time series, statistics, probability and stochastic analysis, big data, cloud.",
+        "fr": "Machine learning, deep learning, séries temporelles, statistiques, probabilités et analyse stochastique, big data, cloud."
+      }
+    }
+  ],
+
+  "experience": [
+    {
+      "dates": { "en": "Jun – Aug 2026", "fr": "Juin – Août 2026" },
+      "title": {
+        "en": "Technical internship · Clinical data automation",
+        "fr": "Stage technique · Automatisation de données cliniques"
+      },
+      "org": {
+        "en": "GHU Paris · Sainte-Anne Hospital, Paris",
+        "fr": "GHU Paris · Hôpital Sainte-Anne, Paris"
+      },
+      "text": {
+        "en": "End-to-end OMR pipeline that reads paper questionnaires automatically: alignment with fiducial markers, checkbox detection with OpenCV, Excel export in the department's format and a human validation interface for ambiguous cases.",
+        "fr": "Pipeline OMR de bout en bout pour lire automatiquement des questionnaires papier : alignement par marqueurs fiduciaires, détection des cases avec OpenCV, export Excel au format métier et interface de validation humaine pour les cas ambigus."
+      },
+      "impact": {
+        "en": "Ended the manual entry of about 12 forms per day, fewer transcription errors, GDPR compliance. Tool adopted by non-technical users.",
+        "fr": "Fin de la saisie manuelle d'environ 12 formulaires par jour, moins d'erreurs de transcription, conformité RGPD. Outil adopté par des utilisateurs non techniques."
+      },
+      "tags": ["Python", "OpenCV", "PyMuPDF", "PyQt5"]
+    },
+    {
+      "dates": { "en": "Jun – Aug 2025", "fr": "Juin – Août 2025" },
+      "title": {
+        "en": "Data Analyst & ML Engineer · Real-estate valuation",
+        "fr": "Data Analyst & ML Engineer · Valorisation immobilière"
+      },
+      "org": {
+        "en": "Orchid Island Real Estate, Marrakech",
+        "fr": "Orchid Island Real Estate, Marrakech"
+      },
+      "text": {
+        "en": "Collected 30,000 listings, preprocessing (KNN imputation, outliers, 33 engineered features), XGBoost model tuned with GridSearchCV, K-Fold (k=5), RobustScaler and PowerTransformer, served through a FastAPI REST API.",
+        "fr": "Collecte de 30 000 annonces, prétraitement (imputation KNN, outliers, 33 variables construites), modèle XGBoost optimisé (GridSearchCV, K-Fold k=5, RobustScaler, PowerTransformer), servi par une API REST FastAPI."
+      },
+      "impact": {
+        "en": "R² = 0.87. Real-time price estimates built into the agency's website, with no human intervention.",
+        "fr": "R² = 0,87. Estimation en temps réel intégrée au site de l'agence, sans intervention humaine."
+      },
+      "tags": ["Pandas", "Scikit-learn", "XGBoost", "FastAPI"]
+    },
+    {
+      "dates": { "en": "Jul – Aug 2024", "fr": "Juil. – Août 2024" },
+      "title": {
+        "en": "Internship · Web development",
+        "fr": "Stage · Développement web"
+      },
+      "org": {
+        "en": "Heuristik Partners, Casablanca",
+        "fr": "Heuristik Partners, Casablanca"
+      },
+      "text": {
+        "en": "Contributed to an e-learning platform (web architecture, interfaces) within a multidisciplinary team.",
+        "fr": "Contribution à une plateforme e-learning (architecture web, interfaces) au sein d'une équipe pluridisciplinaire."
+      },
+      "tags": ["JavaScript", "Web"]
+    }
+  ],
+
+  "skills": [
+    { "title": { "en": "Data Science & ML", "fr": "Data Science & ML" }, "items": "NumPy, Pandas, SciPy, Scikit-learn, XGBoost, TensorFlow, Keras, PyTorch" },
+    { "title": { "en": "Optimization & Modeling", "fr": "Optimisation & Modélisation" }, "items": { "en": "Operations research, integer linear programming, heuristics, surrogate models, time series, statistics", "fr": "Recherche opérationnelle, PLNE, heuristiques, modèles de substitution, séries temporelles, statistiques" } },
+    { "title": { "en": "Data Engineering & MLOps", "fr": "Data Engineering & MLOps" }, "items": "Kafka, Spark, Docker, Kubernetes, AWS, FastAPI, Git, Linux" },
+    { "title": { "en": "Databases", "fr": "Bases de données" }, "items": "MySQL, Oracle, SQL Server, MongoDB, Redis, Neo4j, TimescaleDB" },
+    { "title": { "en": "Visualization", "fr": "Visualisation" }, "items": "Power BI, Tableau, Grafana, Matplotlib, Streamlit" },
+    { "title": { "en": "Programming languages", "fr": "Langages" }, "items": "Python, R, Julia, Java, C/C++, JavaScript, PHP, SQL" }
+  ],
+  "languages": {
+    "en": "Arabic (native) · French (advanced) · English (fluent, TOEIC B2)",
+    "fr": "Arabe (natif) · Français (avancé) · Anglais (courant, TOEIC B2)"
+  },
+
+  "certifications": [
+    {
+      "_comment": "Taken from the example CV (to confirm). Add date and verification link.",
+      "name": "Building with the Claude API",
+      "issuer": "Anthropic",
+      "topics": { "en": "API, tool use, RAG, agents", "fr": "API, tool use, RAG, agents" },
+      "date": { "todo": { "en": "date", "fr": "date" } },
+      "url": ""
+    }
+  ]
+}
