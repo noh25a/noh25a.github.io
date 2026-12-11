@@ -1,20 +1,47 @@
 {
-  "_comment": "One object per project. category = keys from 'categories' (they drive the filters). Links: \"\" = no link. '_todo' lists facts still to confirm; it is never shown on the site.",
+  "_comment": "One object per project. category = keys from 'categories' (they drive the filters). Links: \"\" = no link. '_todo' lists facts still to confirm; it is never shown on the site. details: context, team (null = not stated), role, architecture (ordered steps, drawn as a flow), results, charts. Chart types: 'bar' {data: [{label, value, err?}], max?, unit?, decimals?, lowerIsBetter?} and 'gauge' {value, max, unit?, decimals?}. Only put real, verified numbers in charts.",
   "categories": {
-    "vision": { "en": "Vision", "fr": "Vision" },
-    "automation": { "en": "Automation", "fr": "Automatisation" },
-    "ml": { "en": "ML", "fr": "ML" },
-    "nlp": { "en": "NLP", "fr": "NLP" },
-    "dataeng": { "en": "Data Eng", "fr": "Data Eng" },
-    "optim": { "en": "Optimization", "fr": "Optimisation" },
-    "timeseries": { "en": "Time series", "fr": "Séries temporelles" },
-    "stats": { "en": "Statistics", "fr": "Statistiques" }
+    "vision": {
+      "en": "Vision",
+      "fr": "Vision"
+    },
+    "automation": {
+      "en": "Automation",
+      "fr": "Automatisation"
+    },
+    "ml": {
+      "en": "ML",
+      "fr": "ML"
+    },
+    "nlp": {
+      "en": "NLP",
+      "fr": "NLP"
+    },
+    "dataeng": {
+      "en": "Data Eng",
+      "fr": "Data Eng"
+    },
+    "optim": {
+      "en": "Optimization",
+      "fr": "Optimisation"
+    },
+    "timeseries": {
+      "en": "Time series",
+      "fr": "Séries temporelles"
+    },
+    "stats": {
+      "en": "Statistics",
+      "fr": "Statistiques"
+    }
   },
   "projects": [
     {
       "id": "omr-sainte-anne",
       "featured": true,
-      "category": ["vision", "automation"],
+      "category": [
+        "vision",
+        "automation"
+      ],
       "title": {
         "en": "Medical questionnaires: from scanned paper to scored Excel",
         "fr": "Questionnaires médicaux : du papier scanné à l'Excel scoré"
@@ -28,19 +55,107 @@
         "fr": "Les internes du service de neurologie saisissaient à la main les questionnaires CBI-R et McNair de chaque patient. J'ai conçu une application qui recale les scans, lit les cases cochées par mesure du taux d'encre (OMR), identifie le patient par code-barres, apparie les deux passations, calcule les scores et produit un Excel par patient au format du service. Une interface de validation laisse l'interne contrôler les réponses douteuses. Livrée en exécutable autonome, sans installation."
       },
       "metrics": [
-        { "en": "~88% correct reads (test sample)", "fr": "~88 % de lecture correcte (échantillon test)" },
-        { "en": "Built-in human validation", "fr": "Validation humaine intégrée" },
-        { "en": "GDPR", "fr": "RGPD" }
+        {
+          "en": "~88% correct reads (test sample)",
+          "fr": "~88 % de lecture correcte (échantillon test)"
+        },
+        {
+          "en": "Built-in human validation",
+          "fr": "Validation humaine intégrée"
+        },
+        {
+          "en": "GDPR",
+          "fr": "RGPD"
+        }
       ],
-      "stack": ["Python", "OpenCV", "PyMuPDF", "PyQt5", "openpyxl"],
+      "stack": [
+        "Python",
+        "OpenCV",
+        "PyMuPDF",
+        "PyQt5",
+        "openpyxl"
+      ],
       "github": "",
       "demo": "",
-      "report": ""
+      "report": "",
+      "details": {
+        "context": {
+          "en": "In the neurology department, residents entered each patient's CBI-R and McNair questionnaires by hand, about 12 forms per day.",
+          "fr": "Dans le service de neurologie, les internes saisissaient à la main les questionnaires CBI-R et McNair de chaque patient, environ 12 formulaires par jour."
+        },
+        "team": {
+          "en": "Internship",
+          "fr": "Stage"
+        },
+        "role": {
+          "en": "Designed the application.",
+          "fr": "Conception de l'application."
+        },
+        "architecture": [
+          {
+            "en": "Scanned questionnaires",
+            "fr": "Questionnaires scannés"
+          },
+          {
+            "en": "Alignment (fiducial markers)",
+            "fr": "Recalage (marqueurs fiduciaires)"
+          },
+          {
+            "en": "Checkbox reading by ink density (OMR)",
+            "fr": "Lecture des cases par taux d'encre (OMR)"
+          },
+          {
+            "en": "Patient ID by barcode, pairing of the two sessions",
+            "fr": "Identification par code-barres, appariement des deux passations"
+          },
+          {
+            "en": "Score computation",
+            "fr": "Calcul des scores"
+          },
+          {
+            "en": "Human validation of doubtful answers",
+            "fr": "Validation humaine des réponses douteuses"
+          },
+          {
+            "en": "One Excel file per patient",
+            "fr": "Un Excel par patient"
+          }
+        ],
+        "results": [
+          {
+            "en": "End of manual entry, fewer transcription errors.",
+            "fr": "Fin de la saisie manuelle, moins d'erreurs de transcription."
+          },
+          {
+            "en": "GDPR compliance; tool adopted by non-technical users.",
+            "fr": "Conformité RGPD ; outil adopté par des utilisateurs non techniques."
+          },
+          {
+            "en": "Delivered as a standalone executable, no installation needed.",
+            "fr": "Livré en exécutable autonome, sans installation."
+          }
+        ],
+        "charts": [
+          {
+            "type": "gauge",
+            "title": {
+              "en": "Correct reads (test sample)",
+              "fr": "Lecture correcte (échantillon test)"
+            },
+            "value": 88,
+            "max": 100,
+            "unit": "%"
+          }
+        ]
+      }
     },
     {
       "id": "real-estate-marrakech",
       "featured": true,
-      "category": ["ml", "nlp"],
+      "category": [
+        "ml",
+        "nlp"
+      ],
       "title": {
         "en": "Property price estimation in Marrakech",
         "fr": "Estimation du prix des biens immobiliers à Marrakech"
@@ -54,19 +169,118 @@
         "fr": "Scraping de 30 000 annonces, nettoyage jusqu'à 10 000 biens et une trentaine de variables, puis modèle XGBoost optimisé par validation croisée et servi par une API FastAPI branchée au site de l'agence. En parallèle, un chatbot RAG (LangChain + FAISS) répond aux questions des prospects."
       },
       "metrics": [
-        { "en": "R² 0.87", "fr": "R² 0,87" },
-        { "en": "CV R² 0.85 ± 0.02", "fr": "CV R² 0,85 ± 0,02" },
-        { "en": "30k listings", "fr": "30k annonces" }
+        {
+          "en": "R² 0.87",
+          "fr": "R² 0,87"
+        },
+        {
+          "en": "CV R² 0.85 ± 0.02",
+          "fr": "CV R² 0,85 ± 0,02"
+        },
+        {
+          "en": "30k listings",
+          "fr": "30k annonces"
+        }
       ],
-      "stack": ["BeautifulSoup", "Pandas", "Scikit-learn", "XGBoost", "FastAPI", "LangChain", "FAISS", "React"],
+      "stack": [
+        "BeautifulSoup",
+        "Pandas",
+        "Scikit-learn",
+        "XGBoost",
+        "FastAPI",
+        "LangChain",
+        "FAISS",
+        "React"
+      ],
       "github": "",
       "demo": "",
-      "report": ""
+      "report": "",
+      "details": {
+        "context": {
+          "en": "A real-estate agency in Marrakech wanted automatic price estimates for properties on its website.",
+          "fr": "Une agence immobilière de Marrakech voulait une estimation automatique du prix des biens sur son site."
+        },
+        "team": {
+          "en": "Internship",
+          "fr": "Stage"
+        },
+        "role": {
+          "en": "Data Analyst & ML Engineer intern.",
+          "fr": "Stagiaire Data Analyst & ML Engineer."
+        },
+        "architecture": [
+          {
+            "en": "Scraping of 30,000 listings",
+            "fr": "Scraping de 30 000 annonces"
+          },
+          {
+            "en": "Cleaning: KNN imputation, outliers → 10,000 properties",
+            "fr": "Nettoyage : imputation KNN, outliers → 10 000 biens"
+          },
+          {
+            "en": "Feature engineering (33 features)",
+            "fr": "Construction de variables (33 variables)"
+          },
+          {
+            "en": "XGBoost tuned with GridSearchCV, K-Fold k=5",
+            "fr": "XGBoost optimisé par GridSearchCV, K-Fold k=5"
+          },
+          {
+            "en": "FastAPI REST API → agency website",
+            "fr": "API REST FastAPI → site de l'agence"
+          },
+          {
+            "en": "In parallel: RAG chatbot (LangChain + FAISS)",
+            "fr": "En parallèle : chatbot RAG (LangChain + FAISS)"
+          }
+        ],
+        "results": [
+          {
+            "en": "R² = 0.87; cross-validation R² 0.85 ± 0.02.",
+            "fr": "R² = 0,87 ; R² en validation croisée 0,85 ± 0,02."
+          },
+          {
+            "en": "Real-time estimates on the agency's website, with no human intervention.",
+            "fr": "Estimation en temps réel sur le site de l'agence, sans intervention humaine."
+          }
+        ],
+        "charts": [
+          {
+            "type": "bar",
+            "title": {
+              "en": "Model performance (R²)",
+              "fr": "Performance du modèle (R²)"
+            },
+            "max": 1,
+            "decimals": 2,
+            "data": [
+              {
+                "label": {
+                  "en": "Test set",
+                  "fr": "Jeu de test"
+                },
+                "value": 0.87
+              },
+              {
+                "label": {
+                  "en": "Cross-validation (k=5)",
+                  "fr": "Validation croisée (k=5)"
+                },
+                "value": 0.85,
+                "err": 0.02
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fraud-streaming",
       "featured": true,
-      "category": ["dataeng", "ml"],
+      "category": [
+        "dataeng",
+        "ml"
+      ],
       "title": {
         "en": "Real-time fraud detection",
         "fr": "Détection de fraude en temps réel"
@@ -80,19 +294,80 @@
         "fr": "Flux simulé d'un million de transactions synthétiques rejoué dans Kafka, analysé par Spark Structured Streaming avec un modèle Isolation Forest (seuil choisi par score F2 pour privilégier le rappel), stocké dans TimescaleDB et affiché en direct dans Grafana. Toute l'infrastructure se lance en une commande Docker Compose."
       },
       "metrics": [
-        { "en": "1M transactions", "fr": "1 M transactions" },
-        { "en": "9 Docker services", "fr": "9 services Docker" }
+        {
+          "en": "1M transactions",
+          "fr": "1 M transactions"
+        },
+        {
+          "en": "9 Docker services",
+          "fr": "9 services Docker"
+        }
       ],
       "_todo": "To confirm: 100 tx/s, Precision 0.70, Recall 0.77, F1 0.75 (not found in the code)",
-      "stack": ["Kafka", "Spark", "Isolation Forest", "TimescaleDB", "Grafana", "Docker"],
+      "stack": [
+        "Kafka",
+        "Spark",
+        "Isolation Forest",
+        "TimescaleDB",
+        "Grafana",
+        "Docker"
+      ],
       "github": "https://github.com/noh25a/transactions_monitoring",
       "demo": "",
-      "report": ""
+      "report": "",
+      "details": {
+        "context": {
+          "en": "Demonstration of a real-time fraud detection pipeline for e-commerce transactions.",
+          "fr": "Démonstration d'un pipeline de détection de fraude en temps réel sur des transactions e-commerce."
+        },
+        "team": null,
+        "role": {
+          "todo": {
+            "en": "your exact role",
+            "fr": "ton rôle exact"
+          }
+        },
+        "architecture": [
+          {
+            "en": "1M synthetic transactions replayed",
+            "fr": "1 M de transactions synthétiques rejouées"
+          },
+          {
+            "en": "Kafka",
+            "fr": "Kafka"
+          },
+          {
+            "en": "Spark Structured Streaming + Isolation Forest (F2 threshold)",
+            "fr": "Spark Structured Streaming + Isolation Forest (seuil F2)"
+          },
+          {
+            "en": "TimescaleDB",
+            "fr": "TimescaleDB"
+          },
+          {
+            "en": "Grafana live dashboard",
+            "fr": "Tableau de bord Grafana en direct"
+          }
+        ],
+        "results": [
+          {
+            "en": "Threshold chosen by F2 score to favor recall.",
+            "fr": "Seuil choisi par score F2 pour privilégier le rappel."
+          },
+          {
+            "en": "The whole infrastructure (9 Docker services) starts with one Docker Compose command.",
+            "fr": "Toute l'infrastructure (9 services Docker) se lance en une commande Docker Compose."
+          }
+        ],
+        "charts": []
+      }
     },
     {
       "id": "ring-star",
       "featured": false,
-      "category": ["optim"],
+      "category": [
+        "optim"
+      ],
       "title": {
         "en": "Ring-Star: designing a circular transit line",
         "fr": "Ring-Star : conception d'une ligne de transport circulaire"
@@ -106,18 +381,111 @@
         "fr": "Choisir quelles stations desservir et dans quel ordre, en minimisant à la fois le trajet de la ligne et la distance des usagers à leur station. Heuristique enchaînée (p-médian puis TSP), amélioration par recuit simulé avec 2-opt, et formulation exacte en PLNE, comparées sur des instances TSPLIB."
       },
       "metrics": [
-        { "en": "−44% cost with simulated annealing", "fr": "−44 % de coût par recuit simulé" },
-        { "en": "3.8 s vs 180 s for the ILP (att48)", "fr": "3,8 s contre 180 s pour la PLNE (att48)" }
+        {
+          "en": "−44% cost with simulated annealing",
+          "fr": "−44 % de coût par recuit simulé"
+        },
+        {
+          "en": "3.8 s vs 180 s for the ILP (att48)",
+          "fr": "3,8 s contre 180 s pour la PLNE (att48)"
+        }
       ],
-      "stack": ["Python", { "en": "ILP", "fr": "PLNE" }, { "en": "Simulated annealing", "fr": "Recuit simulé" }, "2-opt", "TSPLIB"],
+      "stack": [
+        "Python",
+        {
+          "en": "ILP",
+          "fr": "PLNE"
+        },
+        {
+          "en": "Simulated annealing",
+          "fr": "Recuit simulé"
+        },
+        "2-opt",
+        "TSPLIB"
+      ],
       "github": "",
       "demo": "",
-      "report": ""
+      "report": "",
+      "details": {
+        "context": {
+          "en": "Design a circular transit line: choose which stations to serve and in which order, minimizing both the route length and users' distance to their station.",
+          "fr": "Concevoir une ligne de transport circulaire : choisir quelles stations desservir et dans quel ordre, en minimisant la longueur du trajet et la distance des usagers à leur station."
+        },
+        "team": {
+          "en": "Pair project",
+          "fr": "Binôme"
+        },
+        "role": {
+          "todo": {
+            "en": "your exact role",
+            "fr": "ton rôle exact"
+          }
+        },
+        "architecture": [
+          {
+            "en": "TSPLIB instances",
+            "fr": "Instances TSPLIB"
+          },
+          {
+            "en": "Chained heuristic: p-median then TSP",
+            "fr": "Heuristique enchaînée : p-médian puis TSP"
+          },
+          {
+            "en": "Improvement: simulated annealing with 2-opt",
+            "fr": "Amélioration : recuit simulé avec 2-opt"
+          },
+          {
+            "en": "Exact ILP formulation for comparison",
+            "fr": "Formulation exacte en PLNE pour comparaison"
+          }
+        ],
+        "results": [
+          {
+            "en": "−44% cost with simulated annealing.",
+            "fr": "−44 % de coût par recuit simulé."
+          },
+          {
+            "en": "3.8 s vs 180 s for the ILP on att48.",
+            "fr": "3,8 s contre 180 s pour la PLNE sur att48."
+          }
+        ],
+        "charts": [
+          {
+            "type": "bar",
+            "title": {
+              "en": "Solving time on att48 (seconds)",
+              "fr": "Temps de résolution sur att48 (secondes)"
+            },
+            "unit": " s",
+            "decimals": 1,
+            "lowerIsBetter": true,
+            "data": [
+              {
+                "label": {
+                  "en": "Heuristic approach",
+                  "fr": "Approche heuristique"
+                },
+                "value": 3.8
+              },
+              {
+                "label": {
+                  "en": "Exact ILP",
+                  "fr": "PLNE exacte"
+                },
+                "value": 180
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "vti-forecast",
       "featured": false,
-      "category": ["ml", "timeseries"],
+      "category": [
+        "ml",
+        "timeseries"
+      ],
       "title": {
         "en": "Forecasting the VTI ETF price",
         "fr": "Prévision du cours de l'ETF VTI"
@@ -131,18 +499,97 @@
         "fr": "Analyse de 4 071 jours de cotation (stationnarité, ACF/PACF, volatilité post-2020) puis comparaison d'un modèle naïf, d'ARIMA, d'un réseau dense, d'un RNN et d'un LSTM sur fenêtre de 60 jours."
       },
       "metrics": [
-        { "en": "ARIMA(2,1,4) RMSE 1.58", "fr": "ARIMA(2,1,4) RMSE 1,58" },
-        { "en": "vs 47.4 for the naive model", "fr": "vs 47,4 pour le modèle naïf" }
+        {
+          "en": "ARIMA(2,1,4) RMSE 1.58",
+          "fr": "ARIMA(2,1,4) RMSE 1,58"
+        },
+        {
+          "en": "vs 47.4 for the naive model",
+          "fr": "vs 47,4 pour le modèle naïf"
+        }
       ],
-      "stack": ["Python", "Statsmodels", "ARIMA", "LSTM", "Keras"],
+      "stack": [
+        "Python",
+        "Statsmodels",
+        "ARIMA",
+        "LSTM",
+        "Keras"
+      ],
       "github": "",
       "demo": "",
-      "report": ""
+      "report": "",
+      "details": {
+        "context": {
+          "en": "Forecast the daily price of the VTI ETF over 2008 – 2025 (4,071 trading days).",
+          "fr": "Prévoir le cours quotidien de l'ETF VTI sur 2008 – 2025 (4 071 jours de cotation)."
+        },
+        "team": null,
+        "role": {
+          "todo": {
+            "en": "your exact role",
+            "fr": "ton rôle exact"
+          }
+        },
+        "architecture": [
+          {
+            "en": "4,071 trading days",
+            "fr": "4 071 jours de cotation"
+          },
+          {
+            "en": "Analysis: stationarity, ACF/PACF, post-2020 volatility",
+            "fr": "Analyse : stationnarité, ACF/PACF, volatilité post-2020"
+          },
+          {
+            "en": "Models: naive, ARIMA, dense network, RNN, LSTM (60-day window)",
+            "fr": "Modèles : naïf, ARIMA, réseau dense, RNN, LSTM (fenêtre de 60 jours)"
+          },
+          {
+            "en": "Comparison by RMSE",
+            "fr": "Comparaison par RMSE"
+          }
+        ],
+        "results": [
+          {
+            "en": "ARIMA(2,1,4): RMSE 1.58, vs 47.4 for the naive model.",
+            "fr": "ARIMA(2,1,4) : RMSE 1,58, contre 47,4 pour le modèle naïf."
+          }
+        ],
+        "charts": [
+          {
+            "type": "bar",
+            "title": {
+              "en": "Forecast error (RMSE)",
+              "fr": "Erreur de prévision (RMSE)"
+            },
+            "decimals": 2,
+            "lowerIsBetter": true,
+            "data": [
+              {
+                "label": {
+                  "en": "ARIMA(2,1,4)",
+                  "fr": "ARIMA(2,1,4)"
+                },
+                "value": 1.58
+              },
+              {
+                "label": {
+                  "en": "Naive model",
+                  "fr": "Modèle naïf"
+                },
+                "value": 47.4
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "text-to-sql",
       "featured": false,
-      "category": ["nlp", "ml"],
+      "category": [
+        "nlp",
+        "ml"
+      ],
       "title": {
         "en": "Natural language to SQL",
         "fr": "Langage naturel vers SQL"
@@ -156,18 +603,64 @@
         "fr": "Traduire une question en français courant en requête SQL. Comparaison d'architectures RNN, LSTM, GRU et Transformer entraînées sur le dataset Spider, évaluées par score BLEU."
       },
       "metrics": [
-        { "en": "4 architectures compared", "fr": "4 architectures comparées" }
+        {
+          "en": "4 architectures compared",
+          "fr": "4 architectures comparées"
+        }
       ],
       "_todo": "To confirm: Transformer BLEU 70% (not found in the notebook)",
-      "stack": ["Python", "PyTorch", "LSTM", "GRU", "Transformer"],
+      "stack": [
+        "Python",
+        "PyTorch",
+        "LSTM",
+        "GRU",
+        "Transformer"
+      ],
       "github": "",
       "demo": "",
-      "report": ""
+      "report": "",
+      "details": {
+        "context": {
+          "en": "Translate a question in everyday French into an SQL query.",
+          "fr": "Traduire une question en français courant en requête SQL."
+        },
+        "team": null,
+        "role": {
+          "todo": {
+            "en": "your exact role",
+            "fr": "ton rôle exact"
+          }
+        },
+        "architecture": [
+          {
+            "en": "Spider dataset",
+            "fr": "Dataset Spider"
+          },
+          {
+            "en": "seq2seq models: RNN, LSTM, GRU, Transformer",
+            "fr": "Modèles seq2seq : RNN, LSTM, GRU, Transformer"
+          },
+          {
+            "en": "Evaluation by BLEU score",
+            "fr": "Évaluation par score BLEU"
+          }
+        ],
+        "results": [
+          {
+            "en": "4 architectures compared.",
+            "fr": "4 architectures comparées."
+          }
+        ],
+        "charts": []
+      }
     },
     {
       "id": "lip-reading",
       "featured": false,
-      "category": ["vision", "ml"],
+      "category": [
+        "vision",
+        "ml"
+      ],
       "title": {
         "en": "Lip reading with deep learning",
         "fr": "Lecture labiale par deep learning"
@@ -181,18 +674,77 @@
         "fr": "Modèle inspiré de LipNet qui reconnaît des phrases à partir de la vidéo des lèvres, de l'annotation des données au déploiement dans une application Streamlit de démonstration."
       },
       "metrics": [
-        { "en": "Accuracy 80%", "fr": "Accuracy 80 %" }
+        {
+          "en": "Accuracy 80%",
+          "fr": "Accuracy 80 %"
+        }
       ],
       "_todo": "Repo github.com/noh25a/Computer_Vision only contains an empty README (checked 2026-12-11): no link until the code is pushed",
-      "stack": ["Python", "TensorFlow", "CNN", "OpenCV", "Streamlit"],
+      "stack": [
+        "Python",
+        "TensorFlow",
+        "CNN",
+        "OpenCV",
+        "Streamlit"
+      ],
       "github": "",
       "demo": "",
-      "report": ""
+      "report": "",
+      "details": {
+        "context": {
+          "en": "Recognize sentences from video of the lips only.",
+          "fr": "Reconnaître des phrases à partir de la seule vidéo des lèvres."
+        },
+        "team": {
+          "en": "Team of 3",
+          "fr": "Équipe de 3"
+        },
+        "role": {
+          "todo": {
+            "en": "your exact role",
+            "fr": "ton rôle exact"
+          }
+        },
+        "architecture": [
+          {
+            "en": "Data annotation",
+            "fr": "Annotation des données"
+          },
+          {
+            "en": "LipNet-inspired model (CNN, TensorFlow)",
+            "fr": "Modèle inspiré de LipNet (CNN, TensorFlow)"
+          },
+          {
+            "en": "Streamlit demo app",
+            "fr": "Application de démonstration Streamlit"
+          }
+        ],
+        "results": [
+          {
+            "en": "Accuracy 80%.",
+            "fr": "Accuracy de 80 %."
+          }
+        ],
+        "charts": [
+          {
+            "type": "gauge",
+            "title": {
+              "en": "Accuracy",
+              "fr": "Accuracy"
+            },
+            "value": 80,
+            "max": 100,
+            "unit": "%"
+          }
+        ]
+      }
     },
     {
       "id": "air-quality",
       "featured": false,
-      "category": ["stats"],
+      "category": [
+        "stats"
+      ],
       "title": {
         "en": "Air quality modeling",
         "fr": "Modélisation de la qualité de l'air"
@@ -206,12 +758,78 @@
         "fr": "Prédire la concentration de benzène à partir de capteurs et de la météo (9 358 observations). Régression linéaire multiple, sélection stepwise, gestion de la multicolinéarité, diagnostic des points leviers et distance de Cook."
       },
       "metrics": [
-        { "en": "Adjusted R² 0.97", "fr": "R² ajusté 0,97" }
+        {
+          "en": "Adjusted R² 0.97",
+          "fr": "R² ajusté 0,97"
+        }
       ],
-      "stack": ["R", { "en": "Linear regression", "fr": "Régression linéaire" }, "Stepwise", { "en": "Diagnostics", "fr": "Diagnostics" }],
+      "stack": [
+        "R",
+        {
+          "en": "Linear regression",
+          "fr": "Régression linéaire"
+        },
+        "Stepwise",
+        {
+          "en": "Diagnostics",
+          "fr": "Diagnostics"
+        }
+      ],
       "github": "",
       "demo": "",
-      "report": ""
+      "report": "",
+      "details": {
+        "context": {
+          "en": "Predict benzene concentration from sensor and weather data (9,358 observations).",
+          "fr": "Prédire la concentration de benzène à partir de capteurs et de la météo (9 358 observations)."
+        },
+        "team": {
+          "en": "Team of 3",
+          "fr": "Équipe de 3"
+        },
+        "role": {
+          "todo": {
+            "en": "your exact role",
+            "fr": "ton rôle exact"
+          }
+        },
+        "architecture": [
+          {
+            "en": "9,358 observations (sensors + weather)",
+            "fr": "9 358 observations (capteurs + météo)"
+          },
+          {
+            "en": "Multiple linear regression, stepwise selection",
+            "fr": "Régression linéaire multiple, sélection stepwise"
+          },
+          {
+            "en": "Multicollinearity handling",
+            "fr": "Gestion de la multicolinéarité"
+          },
+          {
+            "en": "Diagnostics: leverage points, Cook's distance",
+            "fr": "Diagnostics : points leviers, distance de Cook"
+          }
+        ],
+        "results": [
+          {
+            "en": "Adjusted R² 0.97.",
+            "fr": "R² ajusté 0,97."
+          }
+        ],
+        "charts": [
+          {
+            "type": "gauge",
+            "title": {
+              "en": "Adjusted R²",
+              "fr": "R² ajusté"
+            },
+            "value": 0.97,
+            "max": 1,
+            "decimals": 2
+          }
+        ]
+      }
     }
   ]
 }

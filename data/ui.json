@@ -27,6 +27,18 @@
   "project.demo": { "en": "Demo", "fr": "Démo" },
   "project.report": { "en": "Report", "fr": "Rapport" },
   "project.featured": { "en": "Featured", "fr": "À la une" },
+  "project.details": { "en": "View details", "fr": "Voir le détail" },
+
+  "modal.close": { "en": "Close (Escape)", "fr": "Fermer (Échap)" },
+  "modal.context": { "en": "Context", "fr": "Contexte" },
+  "modal.role": { "en": "My role", "fr": "Mon rôle" },
+  "modal.stack": { "en": "Tech stack", "fr": "Stack technique" },
+  "modal.architecture": { "en": "Architecture", "fr": "Architecture" },
+  "modal.results": { "en": "Results", "fr": "Résultats" },
+  "modal.links": { "en": "Links", "fr": "Liens" },
+  "modal.linksMissing": { "en": "code, demo or report link", "fr": "lien vers le code, une démo ou un rapport" },
+  "chart.lower": { "en": "lower is better", "fr": "plus bas = meilleur" },
+  "chart.higher": { "en": "higher is better", "fr": "plus haut = meilleur" },
 
   "skills.languages": { "en": "Languages", "fr": "Langues" },
   "cert.verify": { "en": "Verify", "fr": "Vérifier" },

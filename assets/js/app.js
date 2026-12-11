@@ -1,5 +1,6 @@
 // Entry point: loads data/*.json, renders every section, wires theme, language and navigation.
 import { esc, h, u, todoText, setUI, getLang, setLang, onLangChange } from './i18n.js';
+import { openProject, refreshProject, setCategories } from './modal.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -87,7 +88,10 @@ function projectCard(p) {
       <p class="card-sum">${h(p.summary)}</p>
       ${p.metrics?.length ? `<ul class="metrics">${p.metrics.map((m) => `<li>${h(m)}</li>`).join('')}</ul>` : ''}
       ${tags(p.stack)}
-      ${links.length ? `<div class="card-links">${links.join('')}</div>` : ''}
+      <div class="card-links">
+        <button type="button" class="link-btn card-open" data-open="${esc(p.id)}" aria-haspopup="dialog">${esc(u('project.details'))} →</button>
+        ${links.join('')}
+      </div>
     </article>`;
 }
 
@@ -155,6 +159,19 @@ function renderAll() {
 }
 
 /* ---------- Interactions ---------- */
+
+const findProject = (id) => state.projects.projects.find((p) => p.id === id);
+
+function wireProjectDetails() {
+  // The whole card opens the window; links inside the card keep their own behaviour.
+  $('#projects-grid').addEventListener('click', (e) => {
+    if (e.target.closest('a')) return;
+    const card = e.target.closest('.card');
+    if (!card) return;
+    openProject(findProject(card.dataset.id), card.querySelector('[data-open]'));
+  });
+  onLangChange(() => refreshProject(findProject));
+}
 
 function wireFilters() {
   $('#filters').addEventListener('click', (e) => {
@@ -279,7 +296,9 @@ async function boot() {
       '<p class="noscript">Content could not be loaded. Open the site through a web server (see README).</p>');
     return;
   }
+  setCategories(state.projects.categories);
   renderAll();
+  wireProjectDetails();
   wireFilters();
   wirePhone();
   wireTheme();
