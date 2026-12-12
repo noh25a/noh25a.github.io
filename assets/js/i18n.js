@@ -19,6 +19,9 @@ export function setLang(next) {
 }
 export function onLangChange(fn) { listeners.add(fn); }
 
+/** Placeholders (⟦TO PROVIDE⟧) are shown only when previewing locally; the published site hides them. */
+export const DEV = ['localhost', '127.0.0.1', '[::1]', ''].includes(location.hostname);
+
 const isTodo = (v) => v && typeof v === 'object' && 'todo' in v;
 
 /** Plain text of a bilingual value (strings pass through). */
@@ -36,7 +39,7 @@ export function todoText(what) {
 
 /** Escaped HTML of a bilingual value; placeholders get a visible marker. */
 export function h(v) {
-  if (isTodo(v)) return `<span class="todo">${esc(t(v))}</span>`;
+  if (isTodo(v)) return DEV ? `<span class="todo">${esc(t(v))}</span>` : '';
   return esc(t(v));
 }
 

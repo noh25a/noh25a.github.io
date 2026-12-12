@@ -12,14 +12,8 @@
     "tagline": {
       "en": "Engineering student in Data Science & Applied Optimization. I build predictive models, data pipelines and decision-support tools, from prototype to deployment.",
       "fr": "Étudiante ingénieure en Data Science & Optimisation appliquée. Je construis des modèles prédictifs, des pipelines de données et des outils d'aide à la décision, du prototype jusqu'au déploiement."
-    },
-    "stats": [
-      { "value": "3", "label": { "en": "internships", "fr": "stages" } },
-      { "value": { "en": "R² 0.87", "fr": "R² 0,87" }, "label": { "en": "real-estate model", "fr": "modèle immobilier" } },
-      { "value": "8", "label": { "en": "data & AI projects", "fr": "projets data & IA" } }
-    ]
+    }
   },
-
   "education": [
     {
       "dates": "2025 – 2027",
@@ -52,10 +46,12 @@
       }
     }
   ],
-
   "experience": [
     {
-      "dates": { "en": "Jun – Aug 2026", "fr": "Juin – Août 2026" },
+      "dates": {
+        "en": "Jun – Aug 2026",
+        "fr": "Juin – Août 2026"
+      },
       "title": {
         "en": "Technical internship · Clinical data automation",
         "fr": "Stage technique · Automatisation de données cliniques"
@@ -72,10 +68,18 @@
         "en": "Ended the manual entry of about 12 forms per day, fewer transcription errors, GDPR compliance. Tool adopted by non-technical users.",
         "fr": "Fin de la saisie manuelle d'environ 12 formulaires par jour, moins d'erreurs de transcription, conformité RGPD. Outil adopté par des utilisateurs non techniques."
       },
-      "tags": ["Python", "OpenCV", "PyMuPDF", "PyQt5"]
+      "tags": [
+        "Python",
+        "OpenCV",
+        "PyMuPDF",
+        "PyQt5"
+      ]
     },
     {
-      "dates": { "en": "Jun – Aug 2025", "fr": "Juin – Août 2025" },
+      "dates": {
+        "en": "Jun – Aug 2025",
+        "fr": "Juin – Août 2025"
+      },
       "title": {
         "en": "Data Analyst & ML Engineer · Real-estate valuation",
         "fr": "Data Analyst & ML Engineer · Valorisation immobilière"
@@ -92,10 +96,18 @@
         "en": "R² = 0.87. Real-time price estimates built into the agency's website, with no human intervention.",
         "fr": "R² = 0,87. Estimation en temps réel intégrée au site de l'agence, sans intervention humaine."
       },
-      "tags": ["Pandas", "Scikit-learn", "XGBoost", "FastAPI"]
+      "tags": [
+        "Pandas",
+        "Scikit-learn",
+        "XGBoost",
+        "FastAPI"
+      ]
     },
     {
-      "dates": { "en": "Jul – Aug 2024", "fr": "Juil. – Août 2024" },
+      "dates": {
+        "en": "Jul – Aug 2024",
+        "fr": "Juil. – Août 2024"
+      },
       "title": {
         "en": "Internship · Web development",
         "fr": "Stage · Développement web"
@@ -108,30 +120,78 @@
         "en": "Contributed to an e-learning platform (web architecture, interfaces) within a multidisciplinary team.",
         "fr": "Contribution à une plateforme e-learning (architecture web, interfaces) au sein d'une équipe pluridisciplinaire."
       },
-      "tags": ["JavaScript", "Web"]
+      "tags": [
+        "JavaScript",
+        "Web"
+      ]
     }
   ],
-
   "skills": [
-    { "title": { "en": "Data Science & ML", "fr": "Data Science & ML" }, "items": "NumPy, Pandas, SciPy, Scikit-learn, XGBoost, TensorFlow, Keras, PyTorch" },
-    { "title": { "en": "Optimization & Modeling", "fr": "Optimisation & Modélisation" }, "items": { "en": "Operations research, integer linear programming, heuristics, surrogate models, time series, statistics", "fr": "Recherche opérationnelle, PLNE, heuristiques, modèles de substitution, séries temporelles, statistiques" } },
-    { "title": { "en": "Data Engineering & MLOps", "fr": "Data Engineering & MLOps" }, "items": "Kafka, Spark, Docker, Kubernetes, AWS, FastAPI, Git, Linux" },
-    { "title": { "en": "Databases", "fr": "Bases de données" }, "items": "MySQL, Oracle, SQL Server, MongoDB, Redis, Neo4j, TimescaleDB" },
-    { "title": { "en": "Visualization", "fr": "Visualisation" }, "items": "Power BI, Tableau, Grafana, Matplotlib, Streamlit" },
-    { "title": { "en": "Programming languages", "fr": "Langages" }, "items": "Python, R, Julia, Java, C/C++, JavaScript, PHP, SQL" }
+    {
+      "title": {
+        "en": "Data Science & ML",
+        "fr": "Data Science & ML"
+      },
+      "items": "NumPy, Pandas, SciPy, Scikit-learn, XGBoost, TensorFlow, Keras, PyTorch"
+    },
+    {
+      "title": {
+        "en": "Optimization & Modeling",
+        "fr": "Optimisation & Modélisation"
+      },
+      "items": {
+        "en": "Operations research, integer linear programming, heuristics, surrogate models, time series, statistics",
+        "fr": "Recherche opérationnelle, PLNE, heuristiques, modèles de substitution, séries temporelles, statistiques"
+      }
+    },
+    {
+      "title": {
+        "en": "Data Engineering & MLOps",
+        "fr": "Data Engineering & MLOps"
+      },
+      "items": "Kafka, Spark, Docker, Kubernetes, AWS, FastAPI, Git, Linux"
+    },
+    {
+      "title": {
+        "en": "Databases",
+        "fr": "Bases de données"
+      },
+      "items": "MySQL, Oracle, SQL Server, MongoDB, Redis, Neo4j, TimescaleDB"
+    },
+    {
+      "title": {
+        "en": "Visualization",
+        "fr": "Visualisation"
+      },
+      "items": "Power BI, Tableau, Grafana, Matplotlib, Streamlit"
+    },
+    {
+      "title": {
+        "en": "Programming languages",
+        "fr": "Langages"
+      },
+      "items": "Python, R, Julia, Java, C/C++, JavaScript, PHP, SQL"
+    }
   ],
   "languages": {
     "en": "Arabic (native) · French (advanced) · English (fluent, TOEIC B2)",
     "fr": "Arabe (natif) · Français (avancé) · Anglais (courant, TOEIC B2)"
   },
-
   "certifications": [
     {
       "_comment": "Taken from the example CV (to confirm). Add date and verification link.",
       "name": "Building with the Claude API",
       "issuer": "Anthropic",
-      "topics": { "en": "API, tool use, RAG, agents", "fr": "API, tool use, RAG, agents" },
-      "date": { "todo": { "en": "date", "fr": "date" } },
+      "topics": {
+        "en": "API, tool use, RAG, agents",
+        "fr": "API, tool use, RAG, agents"
+      },
+      "date": {
+        "todo": {
+          "en": "date",
+          "fr": "date"
+        }
+      },
       "url": ""
     }
   ]

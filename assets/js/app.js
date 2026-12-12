@@ -1,6 +1,9 @@
 // Entry point: loads data/*.json, renders every section, wires theme, language and navigation.
-import { esc, h, u, todoText, setUI, getLang, setLang, onLangChange } from './i18n.js';
+import { esc, h, u, todoText, DEV, setUI, getLang, setLang, onLangChange } from './i18n.js';
 import { openProject, refreshProject, setCategories } from './modal.js';
+import * as fx from './fx.js';
+import { initAvatar } from './avatar-ui.js';
+import { initAnalytics, countEvent, configured, optedOut, setOptOut } from './analytics.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -34,8 +37,6 @@ function renderStaticStrings() {
 function renderHero() {
   $('#hero-name').textContent = state.site.name;
   $('#initials').textContent = state.site.initials;
-  $('#stats').innerHTML = state.content.hero.stats
-    .map((s) => `<li><b>${h(s.value)}</b><span>${h(s.label)}</span></li>`).join('');
 }
 
 function renderEducation() {
@@ -120,11 +121,17 @@ function renderCertifications() {
 }
 
 function renderCV() {
+  // On the published site, the CV section (and its menu entry) only appears once a PDF exists.
+  const any = state.cvAvailable.en || state.cvAvailable.fr;
+  const hide = !any && !DEV;
+  $('#cv').hidden = hide;
+  $('#nav-links a[href="#cv"]').parentElement.hidden = hide;
+  $$('a[href="#cv"].btn').forEach((a) => { a.hidden = hide; });
   $('#cv-links').innerHTML = ['en', 'fr'].map((l) => {
     const label = esc(u(`cv.${l}`));
     if (!state.cvAvailable[l]) {
-      return `<span class="btn btn-ghost is-disabled" aria-disabled="true">${label}
-        <span class="todo">${esc(todoText(u('cv.missing')))}</span></span>`;
+      return DEV ? `<span class="btn btn-ghost is-disabled" aria-disabled="true">${label}
+        <span class="todo">${esc(todoText(u('cv.missing')))}</span></span>` : '';
     }
     const file = state.site.cv[l];
     return `<a class="btn${l === getLang() ? '' : ' btn-ghost'}" href="${esc(file)}" download
@@ -144,8 +151,28 @@ function renderContact() {
   ].join('');
 }
 
+function renderFxSwitch() {
+  const on = fx.isOn();
+  const btn = $('#fx-btn');
+  btn.setAttribute('aria-pressed', String(on));
+  $('#fx-label').textContent = u('fx.label');
+  const reason = document.documentElement.dataset.fxAuto;
+  $('#fx-note').textContent = !on && reason ? `(${u(`fx.auto.${reason}`)})` : '';
+  btn.disabled = reason === 'nowebgl';
+}
+
+function wireFx() {
+  $('#fx-btn').addEventListener('click', () => {
+    delete document.documentElement.dataset.fxAuto;
+    if (fx.isOn()) fx.disable(); else fx.enable();
+  });
+  fx.onChange(renderFxSwitch);
+  fx.init();
+}
+
 function renderAll() {
   renderStaticStrings();
+  renderFxSwitch();
   renderHero();
   renderEducation();
   renderExperience();
@@ -155,6 +182,7 @@ function renderAll() {
   renderCertifications();
   renderCV();
   renderContact();
+  updateContactLabel();
   observeReveal();
 }
 
@@ -180,6 +208,48 @@ function wireFilters() {
     state.filter = b.dataset.f;
     $$('#filters button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     renderProjects();
+  });
+}
+
+function wireContactBubble() {
+  const btn = $('#contact-btn'), panel = $('#contact-panel'), fab = $('#contact-fab');
+  const setOpen = (open, focusBack = true) => {
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    fab.classList.toggle('open', open);
+    if (open) panel.querySelector('a, button')?.focus();
+    else if (focusBack) btn.focus();
+  };
+  btn.addEventListener('click', () => setOpen(panel.hidden));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) setOpen(false); });
+  document.addEventListener('click', (e) => { if (!panel.hidden && !e.composedPath().includes(fab)) setOpen(false, false); });
+}
+
+function updateContactLabel() {
+  $('#contact-btn').setAttribute('aria-label', u('contact.open'));
+}
+
+function renderPrivacy() {
+  const on = configured(state.site);
+  const p = (k) => `<p>${esc(u(k))}</p>`;
+  $('#privacy-body').innerHTML = `
+    <section class="pd-block">${p('privacy.cookies')}${on ? p('privacy.stats') : p('privacy.noStats')}
+      ${on ? `<label class="check"><input type="checkbox" id="stats-consent" ${optedOut() ? '' : 'checked'}> ${esc(u('privacy.optout'))}</label>
+      <p class="muted small">${esc(u('privacy.optoutNote'))}</p>` : ''}</section>
+    <section class="pd-block">${p('privacy.storage')}${p('privacy.hosting')}
+      <p>${esc(u('privacy.contact'))} <a href="mailto:${esc(state.site.contacts.email)}">${esc(state.site.contacts.email)}</a>.</p></section>`;
+}
+
+function wirePrivacy() {
+  const dlg = $('#privacy-dialog');
+  $('#privacy-btn').addEventListener('click', () => { renderPrivacy(); dlg.showModal(); dlg.querySelector('[data-close-privacy]').focus(); });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-close-privacy]')) dlg.close(); });
+  dlg.addEventListener('close', () => $('#privacy-btn').focus());
+  dlg.addEventListener('change', (e) => { if (e.target.id === 'stats-consent') setOptOut(!e.target.checked); });
+  // Count CV downloads as events.
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-cv]');
+    if (a) countEvent(`cv-download-${a.dataset.cv}`, `CV download (${a.dataset.cv.toUpperCase()})`);
   });
 }
 
@@ -301,6 +371,9 @@ async function boot() {
   wireProjectDetails();
   wireFilters();
   wirePhone();
+  wireContactBubble();
+  wirePrivacy();
+  initAnalytics(state.site);
   wireTheme();
   wireLang();
   wireNav();
@@ -308,6 +381,8 @@ async function boot() {
   let rt;
   addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawStars, 150); });
   document.documentElement.classList.add('ready');
+  wireFx();
+  initAvatar();
 }
 
 boot();

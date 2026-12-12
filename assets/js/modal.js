@@ -1,5 +1,5 @@
 // Project detail window. Uses the native <dialog> (modal focus, Escape to close, background made inert).
-import { esc, h, u, todoText } from './i18n.js';
+import { esc, h, u, todoText, DEV } from './i18n.js';
 import { renderChart } from './charts.js';
 
 let dialog, current = null, opener = null;
@@ -34,7 +34,8 @@ function content(p) {
     p.report && `<a class="btn btn-ghost" href="${esc(p.report)}" target="_blank" rel="noopener">${esc(u('project.report'))} ↗</a>`,
   ].filter(Boolean);
 
-  const role = [d.team && `<span class="chip">${h(d.team)}</span>`, d.role && `<span>${h(d.role)}</span>`].filter(Boolean).join(' ');
+  const roleText = d.role ? h(d.role) : '';
+  const role = [d.team && `<span class="chip">${h(d.team)}</span>`, roleText && `<span>${roleText}</span>`].filter(Boolean).join(' ');
   const arch = d.architecture?.length
     ? `<ol class="flow">${d.architecture.map((s) => `<li>${h(s)}</li>`).join('')}</ol>` : '';
   const results = [
@@ -62,7 +63,7 @@ function content(p) {
         ${section('modal.architecture', arch)}
         ${section('modal.results', results)}
         ${section('modal.links', links.length ? `<div class="cta">${links.join('')}</div>`
-          : `<p><span class="todo">${esc(todoText(u('modal.linksMissing')))}</span></p>`)}
+          : DEV ? `<p><span class="todo">${esc(todoText(u('modal.linksMissing')))}</span></p>` : '')}
       </div>
     </div>`;
 }

@@ -17,9 +17,8 @@
       d.lang = l === 'fr' ? 'fr' : 'en';
     })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/orbitron-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -68,7 +67,6 @@
       </div>
       <div class="hero-side">
         <div class="planet" aria-hidden="true"><span id="initials"></span></div>
-        <ul class="stats" id="stats"></ul>
       </div>
     </section>
 
@@ -120,10 +118,49 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div class="contact-list" id="contact-list" aria-label="Contact"></div>
-      <p class="muted small" data-i18n="footer.rights">© 2026 Noha Aqaoui</p>
+      <div class="footer-bottom">
+        <div class="footer-links">
+          <p class="muted small" data-i18n="footer.rights">© 2026 Noha Aqaoui</p>
+          <button type="button" class="link-btn small" id="privacy-btn" aria-haspopup="dialog" data-i18n="privacy.title">Privacy</button>
+        </div>
+        <p class="fx-switch small">
+          <button type="button" id="fx-btn" class="switch" aria-pressed="false"><span class="knob" aria-hidden="true"></span><span id="fx-label">3D world</span></button>
+          <span class="muted" id="fx-note"></span>
+        </p>
+      </div>
     </div>
   </footer>
+
+  <!-- Privacy notice -->
+  <dialog class="project-dialog privacy-dialog" id="privacy-dialog" aria-labelledby="privacy-title">
+    <div class="pd-inner">
+      <header class="pd-head">
+        <h2 id="privacy-title" data-i18n="privacy.title">Privacy</h2>
+        <button type="button" class="icon-btn pd-close" data-close-privacy data-i18n-aria="modal.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </header>
+      <div class="pd-body" id="privacy-body"></div>
+    </div>
+  </dialog>
+
+  <!-- Floating contact bubble -->
+  <div class="contact-fab" id="contact-fab">
+    <div class="contact-panel glass" id="contact-panel" role="dialog" aria-modal="false" aria-labelledby="contact-title" hidden>
+      <h2 id="contact-title" class="contact-title" data-i18n="contact.title">Contact</h2>
+      <div class="contact-list" id="contact-list"></div>
+    </div>
+    <button type="button" class="fab-btn" id="contact-btn" aria-expanded="false" aria-controls="contact-panel">
+      <svg class="i-mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>
+      <svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <!-- Avatar (assets/js/avatar.js) -->
+  <aside class="avatar-dock" id="avatar-dock" hidden aria-label="Avatar">
+    <p class="avatar-bubble" id="avatar-bubble"></p>
+    <canvas class="avatar-canvas" id="avatar-canvas" aria-hidden="true"></canvas>
+    <button type="button" class="avatar-hide" id="avatar-hide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </aside>
+  <button type="button" class="avatar-show" id="avatar-show" hidden><span aria-hidden="true">✦</span> <span id="avatar-show-label">Show avatar</span></button>
 
   <noscript><p class="noscript">This site needs JavaScript to display its content. · Ce site a besoin de JavaScript pour afficher son contenu.</p></noscript>
 

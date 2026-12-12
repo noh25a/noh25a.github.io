@@ -1,3 +1,12 @@
+/* ===== Fonts (self-hosted, SIL OFL: assets/fonts/LICENSE-*.txt) ===== */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/inter-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('../fonts/inter-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/inter-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/inter-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Orbitron'; font-style: normal; font-weight: 500; font-display: swap; src: url('../fonts/orbitron-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Orbitron'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/orbitron-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Orbitron'; font-style: normal; font-weight: 800; font-display: swap; src: url('../fonts/orbitron-latin-800-normal.woff2') format('woff2'); }
+
 /* ===== Theme tokens ===== */
 :root {
   --font-title: 'Orbitron', 'Segoe UI', system-ui, sans-serif;
@@ -73,7 +82,7 @@ h2, .hero-name, .logo, .hero-title, .num { font-family: var(--font-title); }
 .skip:focus { top: 12px; }
 
 /* ===== Sky (static fallback background) ===== */
-.sky { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+.sky { position: fixed; inset: 0; z-index: -2; pointer-events: none;
   background:
     radial-gradient(60vmax 45vmax at 85% 10%, var(--nebula-1), transparent 60%),
     radial-gradient(50vmax 40vmax at 5% 55%, var(--nebula-2), transparent 60%),
@@ -81,7 +90,15 @@ h2, .hero-name, .logo, .hero-title, .num { font-family: var(--font-title); }
     linear-gradient(180deg, var(--bg), var(--bg-2));
   transition: opacity .4s;
 }
-.sky canvas { width: 100%; height: 100%; }
+.sky canvas { width: 100%; height: 100%; transition: opacity .6s; }
+
+/* ===== 3D world (assets/js/world.js) ===== */
+canvas.world { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.2s var(--ease); }
+canvas.world.on { opacity: 1; }
+.has-3d .sky canvas { opacity: 0; }
+.has-3d .hero .planet { visibility: hidden; }  /* the 3D planet takes its place */
+/* Keep text readable over the 3D scene */
+.has-3d h2 > span:last-child, .has-3d .hero-text { text-shadow: 0 1px 18px var(--bg); }
 
 /* ===== Navigation ===== */
 .nav { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--nav-h); transition: background-color .3s, border-color .3s; border-bottom: 1px solid transparent; }
@@ -130,10 +147,6 @@ h2, .hero-name, .logo, .hero-title, .num { font-family: var(--font-title); }
   box-shadow: 0 0 80px var(--nebula-1), inset -24px -30px 60px rgba(30, 10, 70, .45); }
 .planet::after { content: ''; position: absolute; width: 150%; height: 26%; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--accent-3) 60%, transparent); transform: rotate(-18deg); }
 .planet span { font-family: var(--font-title); font-size: 56px; font-weight: 800; color: #fff; text-shadow: 0 2px 20px rgba(60, 20, 120, .5); }
-.stats { list-style: none; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-.stats li { background: var(--glass); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; text-align: center; min-width: 100px; backdrop-filter: blur(8px); }
-.stats b { display: block; font-family: var(--font-title); font-size: 16px; color: var(--ink); }
-.stats span { font-size: 12px; color: var(--muted); }
 
 /* ===== Sections ===== */
 .section { padding-block: 96px; }
@@ -259,8 +272,54 @@ html.modal-open { overflow: hidden; }
 /* Footer */
 .footer { padding: 40px 0 60px; border-top: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(10px); }
 .footer-inner { display: grid; gap: 22px; }
-.contact-list { display: flex; flex-wrap: wrap; gap: 14px 36px; }
-.contact-item { display: grid; gap: 2px; font-size: 15px; word-break: break-word; }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; }
+.fx-switch { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.switch { display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; cursor: pointer; font-weight: 600; color: var(--ink); padding: 4px 0; }
+.switch .knob { width: 38px; height: 22px; border-radius: 999px; background: var(--line); position: relative; transition: background-color .25s; flex: none; }
+.switch .knob::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--ink); transition: transform .25s var(--ease); }
+.switch[aria-pressed="true"] .knob { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.switch[aria-pressed="true"] .knob::after { transform: translateX(16px); background: #fff; }
+.switch:disabled { opacity: .5; cursor: not-allowed; }
+.footer-links { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+.privacy-dialog { width: min(640px, 100% - 32px); }
+.privacy-dialog .pd-block p + p, .privacy-dialog .check { margin-top: 10px; }
+.check { display: flex; gap: 10px; align-items: center; font-weight: 600; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--accent); }
+.footer-links .link-btn { font-size: 13.5px; }
+
+/* Floating contact bubble (bottom right) */
+.contact-fab { position: fixed; right: 20px; bottom: 20px; z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.fab-btn { width: 58px; height: 58px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; color: var(--on-accent);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 10px 30px color-mix(in srgb, var(--accent-2) 45%, transparent); transition: transform .25s var(--ease); }
+.fab-btn:hover { transform: translateY(-2px) scale(1.04); }
+.fab-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; grid-area: 1 / 1; transition: opacity .2s, transform .25s; }
+.fab-btn .i-close, .contact-fab.open .i-mail { opacity: 0; transform: rotate(-45deg); }
+.contact-fab.open .i-close { opacity: 1; transform: none; }
+.contact-panel { width: min(320px, calc(100vw - 40px)); padding: 20px 22px; background: var(--glass-strong); animation: pop .3s var(--ease); }
+.contact-title { font-size: 16px; margin-bottom: 12px; display: block; }
+.contact-list { display: grid; gap: 12px; }
+.contact-item { display: grid; gap: 1px; font-size: 15px; word-break: break-word; }
+
+/* Avatar (bottom left) */
+.avatar-dock { position: fixed; left: 14px; bottom: 10px; z-index: 55; display: flex; align-items: flex-end; pointer-events: none; }
+.avatar-dock[hidden], .avatar-show[hidden] { display: none; }
+.avatar-canvas { width: 150px; height: 190px; pointer-events: auto; cursor: pointer; order: 0; }
+.avatar-bubble { order: 1; position: relative; margin: 0 0 120px -18px; max-width: 230px; padding: 10px 14px; border-radius: 16px 16px 16px 4px;
+  background: var(--glass-strong); border: 1px solid var(--line); box-shadow: var(--shadow); font-size: 14px; line-height: 1.45; font-weight: 500;
+  backdrop-filter: blur(10px); transition: opacity .5s, transform .5s var(--ease); pointer-events: auto; }
+.avatar-bubble.quiet { opacity: 0; transform: translateY(6px); pointer-events: none; }
+.avatar-hide { position: absolute; left: 4px; bottom: 4px; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); background: var(--glass-strong);
+  cursor: pointer; display: grid; place-items: center; pointer-events: auto; opacity: .7; }
+.avatar-hide:hover, .avatar-hide:focus-visible { opacity: 1; }
+.avatar-hide svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.avatar-show { position: fixed; left: 16px; bottom: 20px; z-index: 55; border: 1px solid var(--line); background: var(--glass-strong); color: var(--ink);
+  border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; backdrop-filter: blur(10px); }
+@media (max-width: 820px) {
+  .avatar-canvas { width: 96px; height: 122px; }
+  .avatar-bubble { margin-bottom: 78px; max-width: 190px; font-size: 13px; }
+  .avatar-hide { left: 2px; bottom: 2px; }
+  .fab-btn { width: 52px; height: 52px; }
+}
 .noscript { margin: 120px auto; max-width: 600px; text-align: center; padding: 20px; }
 
 /* ===== Responsive ===== */

@@ -1,5 +1,5 @@
 {
-  "_comment": "Identity, contact details and links. Language-neutral. Phone is base64-encoded so it is not in clear text for scrapers; it is shown only after a click.",
+  "_comment": "Identity, contact details and links. Language-neutral. Phone is base64-encoded so it is not in clear text for scrapers; it is shown only after a click. analytics.goatcounter: your GoatCounter endpoint, e.g. https://CODE.goatcounter.com/count ('' = statistics off).",
   "name": "Noha Aqaoui",
   "initials": "NA",
   "contacts": {
@@ -14,5 +14,8 @@
   "cv": {
     "en": "assets/cv/CV_Noha_Aqaoui_EN.pdf",
     "fr": "assets/cv/CV_Noha_Aqaoui_FR.pdf"
+  },
+  "analytics": {
+    "goatcounter": ""
   }
 }

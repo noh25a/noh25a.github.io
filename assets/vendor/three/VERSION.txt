@@ -1,0 +1,1 @@
+three.js 0.187.0 (npm registry, MIT). Files: build/three.module.js + build/three.core.js.
